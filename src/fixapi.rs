@@ -166,10 +166,6 @@ impl FixApi {
                 .write()
                 .await
                 .push_back((no_seq, req.clone()));
-            self.message_buffer
-                .write()
-                .await
-                .push_back((no_seq, req.clone()));
             if self.message_buffer.read().await.len() > 10 {
                 self.message_buffer.write().await.pop_front();
             }
